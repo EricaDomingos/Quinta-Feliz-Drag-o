@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quinta Feliz Dragão — Farm Strategy 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:    #0F0E0C;
+    --moss:   #3D4F2E;
+    --sage:   #7A8C65;
+    --earth:  #8B6347;
+    --straw:  #E8DDB5;
+    --cream:  #F7F4ED;
+    --off:    #F0EBE0;
+    --smoke:  #8A8275;
+    --white:  #FFFFFF;
+    --rust:   #B85C2C;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  .display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; line-height: 0.92; }
+  .serif   { font-family: 'Playfair Display', serif; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+  section { padding: 100px 0; }
+  section:nth-child(even) { background: var(--off); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(247,244,237,0.93);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--straw);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo span { color: var(--moss); }
+  .nav-dot { width: 7px; height: 7px; background: var(--moss); border-radius: 50%; display: inline-block; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--smoke); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--moss); }
+  .nav-badge {
+    background: var(--moss); color: var(--cream);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    padding: 6px 14px; border-radius: 2px;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: var(--moss);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 80px;
+    padding-top: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(61,79,46,0.0) 0%, rgba(15,14,12,0.4) 100%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 40px,
+        rgba(232,221,181,0.03) 40px,
+        rgba(232,221,181,0.03) 41px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(232,221,181,0.03) 40px,
+        rgba(232,221,181,0.03) 41px
+      );
+  }
+  .hero-circle {
+    position: absolute;
+    top: 100px; right: 80px;
+    width: 340px; height: 340px;
+    border: 1px solid rgba(232,221,181,0.15);
+    border-radius: 50%;
+  }
+  .hero-circle::after {
+    content: '';
+    position: absolute;
+    top: 48px; left: 48px; right: 48px; bottom: 48px;
+    border: 1px solid rgba(232,221,181,0.08);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--straw);
+    margin-bottom: 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--straw);
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 11vw, 148px);
+    line-height: 0.88;
+    color: var(--cream);
+    letter-spacing: 0.01em;
+  }
+  .hero-title .accent { color: var(--straw); }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-style: italic;
+    color: rgba(232,221,181,0.7);
+    margin-top: 28px; max-width: 480px;
+  }
+  .hero-meta {
+    display: flex; align-items: center; gap: 40px;
+    margin-top: 64px; padding-top: 32px;
+    border-top: 1px solid rgba(232,221,181,0.12);
+  }
+  .hero-meta-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(232,221,181,0.45); margin-bottom: 4px;
+  }
+  .hero-meta-value { font-size: 14px; color: var(--straw); }
+
+  /* SECTION */
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--moss); margin-bottom: 20px;
+  }
+  .section-tag::before {
+    content: ''; display: block;
+    width: 24px; height: 2px; background: var(--moss);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    line-height: 0.9; color: var(--ink); margin-bottom: 48px;
+  }
+  .section-title .accent { color: var(--moss); }
+
+  .pullquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(18px, 2.2vw, 26px);
+    font-style: italic; color: var(--moss);
+    border-left: 3px solid var(--moss);
+    padding: 8px 0 8px 28px;
+    margin: 48px 0; max-width: 680px; line-height: 1.55;
+  }
+
+  .body-text {
+    font-size: 17px; line-height: 1.8;
+    color: var(--ink); max-width: 680px;
+  }
+  .body-text + .body-text { margin-top: 20px; }
+
+  /* PILLARS */
+  .pillars {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 3px; margin-top: 56px;
+  }
+  .pillar {
+    padding: 40px 32px; position: relative; overflow: hidden;
+  }
+  .pillar:nth-child(1) { background: var(--moss); }
+  .pillar:nth-child(2) { background: var(--earth); }
+  .pillar:nth-child(3) { background: var(--ink); }
+  .pillar-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px; color: rgba(255,255,255,0.07);
+    position: absolute; top: 8px; right: 16px; line-height: 1;
+  }
+  .pillar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; color: rgba(255,255,255,0.95);
+    letter-spacing: 0.05em; margin-bottom: 14px;
+  }
+  .pillar-text { font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.65; }
+
+  /* VALUES */
+  .values-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2px; margin-top: 56px;
+  }
+  .value-card {
+    background: var(--cream); padding: 36px;
+    border-top: 2px solid var(--straw);
+    transition: border-color 0.2s;
+  }
+  .value-card:hover { border-color: var(--moss); }
+  .value-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--moss); margin-bottom: 12px;
+  }
+  .value-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--ink); letter-spacing: 0.03em; margin-bottom: 14px;
+  }
+  .value-text { font-size: 15px; color: var(--smoke); line-height: 1.7; }
+
+  /* SWOT */
+  .swot-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 3px; margin-top: 56px;
+  }
+  .swot-card { padding: 40px 36px; }
+  .swot-card:nth-child(1) { background: var(--moss); }
+  .swot-card:nth-child(2) { background: var(--off); }
+  .swot-card:nth-child(3) { background: var(--off); }
+  .swot-card:nth-child(4) { background: var(--straw); }
+  .swot-heading {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 0.04em; margin-bottom: 28px;
+  }
+  .swot-card:nth-child(1) .swot-heading { color: var(--straw); }
+  .swot-card:nth-child(2) .swot-heading { color: var(--smoke); }
+  .swot-card:nth-child(3) .swot-heading { color: var(--earth); }
+  .swot-card:nth-child(4) .swot-heading { color: var(--ink); }
+  .swot-list { list-style: none; }
+  .swot-list li {
+    font-size: 14px; line-height: 1.65;
+    padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .swot-card:nth-child(1) .swot-list li { color: rgba(247,244,237,0.72); border-color: rgba(255,255,255,0.07); }
+  .swot-list li::before { content: '—'; flex-shrink: 0; color: var(--moss); font-weight: 300; }
+  .swot-card:nth-child(1) .swot-list li::before { color: var(--straw); }
+  .swot-list li strong { display: block; font-weight: 500; font-size: 13px; margin-bottom: 2px; }
+
+  /* PALETTE */
+  .palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 48px; }
+  .swatch-color { height: 96px; }
+  .swatch-info { background: var(--cream); padding: 14px 16px; }
+  .swatch-name { font-size: 12px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .swatch-hex { font-size: 11px; color: var(--smoke); letter-spacing: 0.05em; }
+  .swatch-role { font-size: 10px; color: var(--earth); margin-top: 4px; }
+
+  /* TYPE */
+  .type-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; margin-top: 48px; }
+  .type-card {
+    background: var(--off); padding: 36px 32px;
+    border-top: 2px solid transparent; transition: border-color 0.2s;
+  }
+  .type-card:hover { border-color: var(--moss); }
+  .type-role { font-size: 10px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--smoke); margin-bottom: 16px; }
+  .type-sample-bebas { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: var(--ink); letter-spacing: 0.02em; line-height: 1; margin-bottom: 12px; }
+  .type-sample-playfair { font-family: 'Playfair Display', serif; font-size: 28px; font-style: italic; color: var(--moss); line-height: 1.3; margin-bottom: 12px; }
+  .type-sample-dm { font-family: 'DM Sans', sans-serif; font-size: 16px; color: var(--ink); line-height: 1.7; margin-bottom: 12px; }
+  .type-sample-light { font-family: 'DM Sans', sans-serif; font-weight: 300; font-size: 13px; color: var(--smoke); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .type-name { font-size: 13px; color: var(--smoke); margin-top: 8px; }
+  .type-use { font-size: 12px; color: var(--earth); margin-top: 4px; }
+
+  /* MOOD */
+  .mood-words { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 56px; }
+  .mood-word {
+    padding: 10px 20px; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    border: 1px solid var(--straw); color: var(--smoke);
+    transition: all 0.2s; cursor: default;
+  }
+  .mood-word:hover, .mood-word.dark { background: var(--moss); color: var(--straw); border-color: var(--moss); }
+  .mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 56px; }
+  .mood-block { padding: 40px 32px; background: var(--off); }
+  .mood-block:nth-child(2) { background: var(--moss); }
+  .mood-block-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.06em; color: var(--ink); margin-bottom: 20px; }
+  .mood-block:nth-child(2) .mood-block-title { color: var(--straw); }
+  .mood-block ul { list-style: none; }
+  .mood-block ul li {
+    font-size: 14px; color: var(--smoke); padding: 8px 0 8px 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: relative; line-height: 1.55;
+  }
+  .mood-block:nth-child(2) ul li { color: rgba(232,221,181,0.65); border-color: rgba(255,255,255,0.07); }
+  .mood-block ul li::before { content: '·'; position: absolute; left: 0; color: var(--moss); font-weight: 700; font-size: 18px; top: 6px; }
+  .mood-block:nth-child(2) ul li::before { color: var(--straw); }
+
+  /* AUDIENCE */
+  .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; margin-top: 56px; }
+  .audience-card {
+    background: var(--off); padding: 36px 32px;
+    position: relative; overflow: hidden; transition: background 0.25s;
+  }
+  .audience-card:hover { background: var(--straw); }
+  .audience-number { font-family: 'Bebas Neue', sans-serif; font-size: 80px; color: rgba(0,0,0,0.04); position: absolute; top: -8px; right: 16px; line-height: 1; }
+  .audience-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--ink); letter-spacing: 0.04em; margin-bottom: 6px; }
+  .audience-sub { font-size: 11px; color: var(--moss); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; }
+  .audience-text { font-size: 14px; color: var(--smoke); line-height: 1.65; }
+
+  /* REVENUE */
+  .revenue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 56px; }
+  .rev-card { padding: 36px 32px; }
+  .rev-card:nth-child(1) { background: var(--moss); }
+  .rev-card:nth-child(2) { background: var(--earth); }
+  .rev-card:nth-child(3) { background: var(--ink); }
+  .rev-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: rgba(255,255,255,0.1); line-height: 1; margin-bottom: 4px; }
+  .rev-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: rgba(255,255,255,0.9); letter-spacing: 0.04em; margin-bottom: 14px; }
+  .rev-text { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+
+  /* LAUNCH */
+  .launch-phases { margin-top: 56px; display: grid; gap: 3px; }
+  .phase { display: grid; grid-template-columns: 220px 1fr; gap: 3px; }
+  .phase-label {
+    background: var(--moss); padding: 36px 32px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .phase-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: rgba(255,255,255,0.1); line-height: 1; }
+  .phase-name { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--straw); letter-spacing: 0.06em; margin-bottom: 4px; }
+  .phase-period { font-size: 12px; color: rgba(232,221,181,0.55); font-weight: 500; letter-spacing: 0.1em; }
+  .phase-content { background: var(--off); padding: 36px; }
+  .phase-content ul { list-style: none; }
+  .phase-content ul li {
+    font-size: 14px; color: var(--ink); padding: 9px 0;
+    border-bottom: 1px solid var(--straw);
+    display: flex; gap: 12px; align-items: flex-start; line-height: 1.6;
+  }
+  .phase-content ul li::before { content: '→'; flex-shrink: 0; color: var(--moss); font-size: 13px; margin-top: 1px; }
+
+  /* CONTENT */
+  .content-table { width: 100%; border-collapse: separate; border-spacing: 0 3px; margin-top: 48px; }
+  .content-table thead tr th {
+    background: var(--moss); color: var(--straw);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.16em;
+    text-transform: uppercase; padding: 16px 20px; text-align: left;
+  }
+  .content-table tbody tr td { background: var(--off); padding: 16px 20px; font-size: 14px; color: var(--ink); vertical-align: top; line-height: 1.55; }
+  .content-table tbody tr:hover td { background: var(--straw); }
+  .post-num { color: var(--smoke); font-size: 12px; font-weight: 300; }
+  .post-type { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--moss); }
+
+  /* NEXT STEPS */
+  .steps-table { width: 100%; border-collapse: separate; border-spacing: 0 3px; margin-top: 56px; }
+  .steps-table thead th { background: var(--ink); color: var(--straw); font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px 20px; text-align: left; }
+  .steps-table tbody td { background: var(--off); padding: 16px 20px; font-size: 14px; color: var(--ink); vertical-align: middle; line-height: 1.55; }
+  .steps-table tbody tr:hover td { background: var(--straw); }
+  .step-n { color: var(--smoke); font-size: 12px; }
+  .badge { display: inline-block; padding: 4px 12px; font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px; white-space: nowrap; }
+  .badge-crit { background: #EEF2E8; color: var(--moss); }
+  .badge-high { background: #F5EDE5; color: var(--earth); }
+  .badge-med  { background: #EEEEF8; color: #2A3080; }
+  .step-when { color: var(--smoke); font-size: 13px; white-space: nowrap; }
+
+  /* INSTA */
+  .insta-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; margin-top: 48px; }
+  .spec-row { display: flex; background: var(--off); overflow: hidden; }
+  .spec-key { background: var(--straw); padding: 18px 20px; min-width: 160px; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--smoke); display: flex; align-items: center; }
+  .spec-val { padding: 18px 20px; font-size: 14px; color: var(--ink); line-height: 1.55; display: flex; align-items: center; }
+
+  /* FADE */
+  .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* FOOTER */
+  footer { background: var(--moss); padding: 80px 48px; position: relative; overflow: hidden; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; }
+  .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 14px; letter-spacing: 0.14em; color: var(--straw); display: flex; flex-direction: column; gap: 6px; }
+  .footer-bg { font-family: 'Bebas Neue', sans-serif; font-size: 64px; color: rgba(232,221,181,0.05); letter-spacing: 0.02em; line-height: 1; position: absolute; bottom: -8px; left: 48px; }
+  .footer-meta { font-size: 12px; color: rgba(232,221,181,0.4); text-align: right; line-height: 1.7; }
+  .footer-meta strong { color: var(--straw); font-weight: 500; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links, .nav-badge { display: none; }
+    .container { padding: 0 24px; }
+    section { padding: 72px 0; }
+    .pillars, .swot-grid, .values-grid, .type-grid,
+    .mood-grid, .audience-grid, .revenue-grid,
+    .insta-specs { grid-template-columns: 1fr; }
+    .palette { grid-template-columns: repeat(3, 1fr); }
+    .phase { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; gap: 32px; align-items: flex-start; }
+    .steps-table, .content-table { display: block; overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-dot"></span>
+    QUINTA FELIZ <span>DRAGÃO</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#concept">Concept</a></li>
+    <li><a href="#identity">Identity</a></li>
+    <li><a href="#mood">Mood</a></li>
+    <li><a href="#launch">Roadmap</a></li>
+    <li><a href="#digital">Digital</a></li>
+  </ul>
+  <div class="nav-badge">Farm Strategy 2026</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-circle"></div>
+  <div class="container">
+    <div class="hero-tag">Farm Strategy & Brand Identity — 2026</div>
+    <h1 class="hero-title display">
+      QUINTA<br>FELIZ<br><span class="accent">DRAGÃO</span>
+    </h1>
+    <p class="hero-sub">Pesticide-free. Grown with intention.<br>Algarve, Portugal.</p>
+    <div class="hero-meta">
+      <div>
+        <div class="hero-meta-label">Location</div>
+        <div class="hero-meta-value">Algarve, Portugal</div>
+      </div>
+      <div>
+        <div class="hero-meta-label">Approach</div>
+        <div class="hero-meta-value">Pesticide-Free</div>
+      </div>
+      <div>
+        <div class="hero-meta-label">Focus</div>
+        <div class="hero-meta-value">Specialty Produce</div>
+      </div>
+      <div>
+        <div class="hero-meta-label">Year</div>
+        <div class="hero-meta-value">2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 CONCEPT -->
+<section id="concept">
+  <div class="container">
+    <div class="section-tag fade-up">01 — Concept</div>
+    <h2 class="section-title display fade-up">THE<br><span class="accent">FARM</span></h2>
+    <div class="pullquote fade-up">"Honest, real, warm — and nothing like what you'd expect to find growing in the Algarve."</div>
+    <p class="body-text fade-up">Quinta Feliz Dragão is a small boutique farm being built from the ground up in the Algarve — pesticide-free, intentionally planted and deeply rooted in the idea that this region deserves better produce. Not the standard offerings. Something unusual, considered and genuinely good.</p>
+    <p class="body-text fade-up">Specialty lettuces, microgreens, greenhouse production — grown slowly, with care, for people who actually care what they eat. The farm is as much a story as it is a growing operation: every season, every delivery, every imperfect leaf has something worth showing.</p>
+    <div class="pillars">
+      <div class="pillar fade-up">
+        <div class="pillar-number">01</div>
+        <div class="pillar-title">Pesticide-Free</div>
+        <div class="pillar-text">No shortcuts. No sprays. What goes into the soil shapes what ends up on the table — and we take that seriously.</div>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-number">02</div>
+        <div class="pillar-title">Unusual Produce</div>
+        <div class="pillar-text">Not tomatoes and courgettes. Specialty lettuces, microgreens, heritage varieties — things people haven't seen at their local market.</div>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-number">03</div>
+        <div class="pillar-title">Living Story</div>
+        <div class="pillar-text">The farm generates content naturally. Every season, delivery and harvest is something worth sharing — no performance needed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 MVV -->
+<section id="mvv">
+  <div class="container">
+    <div class="section-tag fade-up">02 — Purpose</div>
+    <h2 class="section-title display fade-up">MISSION<br>VISION<br><span class="accent">VALUES</span></h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:64px;">
+      <div class="fade-up">
+        <div class="section-tag" style="margin-bottom:12px;">Mission</div>
+        <p class="body-text">To grow unusual, pesticide-free produce in the Algarve with honesty and intention — supplying chefs, households and subscribers who want food that actually means something, while building a farm that pays for itself through storytelling as much as sales.</p>
+      </div>
+      <div class="fade-up">
+        <div class="section-tag" style="margin-bottom:12px;">Vision</div>
+        <p class="body-text">To become the Algarve's most recognisable small farm — known not for volume but for quality, character and the kind of produce that makes chefs and home cooks genuinely excited. A farm that inspires others to grow differently in this region.</p>
+      </div>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-up">
+        <div class="value-label">01</div>
+        <div class="value-title display">Honesty Over Polish</div>
+        <div class="value-text">The farm is real — muddy boots, imperfect leaves, slow seasons. That's the point. Nothing here is staged for aesthetics alone.</div>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-label">02</div>
+        <div class="value-title display">Unusual By Design</div>
+        <div class="value-text">Anyone can grow a standard crop. The intention here is to find what's missing from the region and grow that instead.</div>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-label">03</div>
+        <div class="value-title display">Soil First</div>
+        <div class="value-text">Pesticide-free isn't a marketing claim — it's the foundation. Healthy soil produces food worth eating and a story worth telling.</div>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-label">04</div>
+        <div class="value-title display">Warmth Without Pretension</div>
+        <div class="value-text">Not a luxury farm brand. Not a rustic cliché. Something warmer, more personal — a place people feel welcome to follow along with.</div>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-label">05</div>
+        <div class="value-title display">Local First</div>
+        <div class="value-text">The Algarve doesn't need to import interesting produce. Growing it here, for here, is the whole point of the project.</div>
+      </div>
+      <div class="value-card fade-up">
+        <div class="value-label">06</div>
+        <div class="value-title display">Slow & Steady</div>
+        <div class="value-text">This isn't built overnight. The farm grows with the seasons — and the brand grows the same way. No forced scale. No shortcuts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 SWOT -->
+<section id="swot">
+  <div class="container">
+    <div class="section-tag fade-up">03 — Strategy</div>
+    <h2 class="section-title display fade-up">SWOT<br><span class="accent">ANALYSIS</span></h2>
+    <p class="body-text fade-up">A grounded read of where the farm stands right now — and where the real work lies ahead.</p>
+    <div class="swot-grid">
+      <div class="swot-card fade-up">
+        <div class="swot-heading display">Strengths</div>
+        <ul class="swot-list">
+          <li><div><strong>Differentiated produce</strong>Specialty lettuces and microgreens are genuinely rare in the Algarve — immediate market gap.</div></li>
+          <li><div><strong>Built-in content engine</strong>The farm generates visual storytelling naturally — no manufactured content needed.</div></li>
+          <li><div><strong>Pesticide-free positioning</strong>Increasingly valued by chefs, restaurants and conscious consumers.</div></li>
+          <li><div><strong>Quinta as backdrop</strong>The property itself is photogenic, characterful and immediately recognisable.</div></li>
+          <li><div><strong>Connection to dinner concept</strong>Dragão Invites provides a captive, curated audience already aligned with the values.</div></li>
+        </ul>
+      </div>
+      <div class="swot-card fade-up">
+        <div class="swot-heading display">Weaknesses</div>
+        <ul class="swot-list">
+          <li><div><strong>Still early stage</strong>The farm is in early development — no yield, no clients, no track record yet.</div></li>
+          <li><div><strong>On-site staffing</strong>Reliant on Jay as the primary worker — single point of failure for operations.</div></li>
+          <li><div><strong>Seasonal constraints</strong>August heat in the Algarve limits growing windows and affects both production and content.</div></li>
+          <li><div><strong>Revenue timeline</strong>Subscription and sales income will take time to build — cash flow needs careful planning.</div></li>
+        </ul>
+      </div>
+      <div class="swot-card fade-up">
+        <div class="swot-heading display">Opportunities</div>
+        <ul class="swot-list">
+          <li><div><strong>Chef partnerships</strong>Local chefs are actively looking for quality, traceable, unusual ingredients — direct supply relationships.</div></li>
+          <li><div><strong>Produce box subscriptions</strong>Growing appetite for local, clean food delivery in the Algarve's expat and conscious-consumer community.</div></li>
+          <li><div><strong>Farm-to-table synergy</strong>Supplying Dragão Invites dinners directly creates a seamless, authentic story from soil to plate.</div></li>
+          <li><div><strong>Content-first growth</strong>A well-documented farm build generates audience before the first harvest — community before commerce.</div></li>
+          <li><div><strong>Future storefront</strong>A small farm shop or market presence is a natural evolution as yield grows.</div></li>
+        </ul>
+      </div>
+      <div class="swot-card fade-up">
+        <div class="swot-heading display">Threats</div>
+        <ul class="swot-list">
+          <li><div><strong>Algarve climate</strong>Extreme summer heat and drought conditions require careful crop selection and irrigation planning.</div></li>
+          <li><div><strong>Staffing reliability</strong>Dependency on one worker is a real operational risk — contingency planning needed early.</div></li>
+          <li><div><strong>Slow monetisation</strong>Growing a subscriber base takes time — the farm needs runway before it pays for itself.</div></li>
+          <li><div><strong>Imitation</strong>If the concept gains visibility, others may attempt to replicate it with more capital.</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 IDENTITY -->
+<section id="identity">
+  <div class="container">
+    <div class="section-tag fade-up">04 — Brand</div>
+    <h2 class="section-title display fade-up">BRAND<br><span class="accent">IDENTITY</span></h2>
+
+    <div class="fade-up">
+      <div class="section-tag" style="margin-bottom:12px;">Name & Positioning</div>
+      <p class="body-text">QUINTA FELIZ DRAGÃO. The name already carries the property's character — warm, slightly unexpected, rooted in place. The farm brand lives under this name, with a subtitle that can evolve: <em>The Farm at Quinta Feliz Dragão</em> or simply <em>Quinta Feliz Dragão · Grown Here</em>. It doesn't need to be over-branded. The name does the work.</p>
+      <p class="body-text" style="margin-top:16px;">The positioning sits between honest smallholder and considered boutique — not a luxury farm, not a hobbyist's garden. Something with genuine character, real produce and a story worth following.</p>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin:60px 0 0;color:var(--ink);">Colour Palette</h3>
+    <div class="palette fade-up">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#3D4F2E;"></div>
+        <div class="swatch-info"><div class="swatch-name">Deep Moss</div><div class="swatch-hex">#3D4F2E</div><div class="swatch-role">Primary</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8B6347;"></div>
+        <div class="swatch-info"><div class="swatch-name">Earth</div><div class="swatch-hex">#8B6347</div><div class="swatch-role">Warm accent</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E8DDB5;"></div>
+        <div class="swatch-info"><div class="swatch-name">Straw</div><div class="swatch-hex">#E8DDB5</div><div class="swatch-role">Light accent</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#7A8C65;"></div>
+        <div class="swatch-info"><div class="swatch-name">Sage</div><div class="swatch-hex">#7A8C65</div><div class="swatch-role">Secondary</div></div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#8A8275;"></div>
+        <div class="swatch-info"><div class="swatch-name">Smoke</div><div class="swatch-hex">#8A8275</div><div class="swatch-role">Body text</div></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin:60px 0 0;color:var(--ink);">Typography</h3>
+    <div class="type-grid fade-up">
+      <div class="type-card">
+        <div class="type-role">Display / Brand</div>
+        <div class="type-sample-bebas">QUINTA<br>FELIZ</div>
+        <div class="type-name">Bebas Neue</div>
+        <div class="type-use">Brand name, section titles, bold moments</div>
+      </div>
+      <div class="type-card">
+        <div class="type-role">Warmth / Accent</div>
+        <div class="type-sample-playfair">Grown with care,<br>not chemicals.</div>
+        <div class="type-name">Playfair Display Italic</div>
+        <div class="type-use">Taglines, captions, farm notes</div>
+      </div>
+      <div class="type-card">
+        <div class="type-role">Body</div>
+        <div class="type-sample-dm">Specialty lettuces, microgreens and greenhouse produce — grown slowly, without shortcuts, in the Algarve.</div>
+        <div class="type-name">DM Sans Regular</div>
+        <div class="type-use">Descriptions, newsletter, product copy</div>
+      </div>
+      <div class="type-card">
+        <div class="type-role">Detail / Label</div>
+        <div class="type-sample-light">HARVEST WEEK 12 · ALGARVE · 2026</div>
+        <div class="type-name">DM Sans Light</div>
+        <div class="type-use">Dates, produce labels, small info</div>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin:60px 0 16px;color:var(--ink);">Voice & Tone</h3>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:24px;" class="fade-up">
+      <div style="background:var(--moss);padding:24px 20px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--straw);margin-bottom:8px;">REAL</div><div style="font-size:13px;color:rgba(232,221,181,0.6);line-height:1.6;">Muddy, imperfect, honest. Not curated for its own sake.</div></div>
+      <div style="background:var(--off);padding:24px 20px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--moss);margin-bottom:8px;">WARM</div><div style="font-size:13px;color:var(--smoke);line-height:1.6;">Friendly without being folksy. Personal, not corporate.</div></div>
+      <div style="background:var(--off);padding:24px 20px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--moss);margin-bottom:8px;">CURIOUS</div><div style="font-size:13px;color:var(--smoke);line-height:1.6;">Always asking: what could we grow next? What's missing?</div></div>
+      <div style="background:var(--off);padding:24px 20px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--moss);margin-bottom:8px;">GROUNDED</div><div style="font-size:13px;color:var(--smoke);line-height:1.6;">Rooted in the land, the season, the specific place.</div></div>
+      <div style="background:var(--straw);padding:24px 20px;"><div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--moss);margin-bottom:8px;">DIRECT</div><div style="font-size:13px;color:var(--smoke);line-height:1.6;">Says what it means. No fluff. No greenwashing language.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 MOOD -->
+<section id="mood">
+  <div class="container">
+    <div class="section-tag fade-up">05 — Aesthetics</div>
+    <h2 class="section-title display fade-up">MOOD<br><span class="accent">BOARD</span></h2>
+    <p class="body-text fade-up">The visual world of Quinta Feliz Dragão is textured, warm and genuinely unpolished. Think: morning light on a raised bed. Soil on hands. A crate of unusual greens on a stone surface. Before-and-after shots of land being transformed. Animals. Real work. Nothing shot for Instagram first.</p>
+    <div class="mood-words fade-up">
+      <span class="mood-word dark">Morning Soil</span>
+      <span class="mood-word">Raised Beds</span>
+      <span class="mood-word">Microgreen Trays</span>
+      <span class="mood-word dark">Afternoon Light</span>
+      <span class="mood-word">Stone Surfaces</span>
+      <span class="mood-word">Muddy Gloves</span>
+      <span class="mood-word dark">Greenhouse Haze</span>
+      <span class="mood-word">Unusual Leaves</span>
+      <span class="mood-word">Harvest Crates</span>
+      <span class="mood-word dark">Animals on Land</span>
+      <span class="mood-word">Before & After</span>
+      <span class="mood-word">Slow Seasons</span>
+    </div>
+    <div class="mood-grid">
+      <div class="mood-block fade-up">
+        <div class="mood-block-title display">Photography</div>
+        <ul>
+          <li>Warm natural light — golden hour on the beds, morning haze in the greenhouse</li>
+          <li>Close-ups of unusual produce: texture, colour, root systems, seed trays</li>
+          <li>Hands at work — planting, harvesting, sorting — never posed</li>
+          <li>Before/after shots of the land as it transforms season to season</li>
+          <li>Animals on the property: natural, candid, part of the daily rhythm</li>
+          <li>Abstract shots when filming close-up is sensitive — land, light, tools, details</li>
+        </ul>
+      </div>
+      <div class="mood-block fade-up">
+        <div class="mood-block-title display">Video</div>
+        <ul>
+          <li>Short, quiet clips — water on leaves, seeds being sown, crates being filled</li>
+          <li>Day-in-the-life farm content: practical, unglamorous, real</li>
+          <li>Time-lapse of seedlings emerging or beds being prepped</li>
+          <li>The truck, the manure delivery, the tools — all of it is content</li>
+          <li>No voiceover needed — ambient sound and captions carry the story</li>
+        </ul>
+      </div>
+      <div class="mood-block fade-up">
+        <div class="mood-block-title display">Never</div>
+        <ul>
+          <li>Overly styled flat lays — this isn't a food magazine</li>
+          <li>Stock images or anything that doesn't come from the actual farm</li>
+          <li>Greenwashing language: 'sustainable', 'eco-friendly', 'artisan' without substance</li>
+          <li>Polished luxury aesthetics — the warmth comes from the reality, not the filter</li>
+          <li>Forced positivity — slow seasons and hard work are part of the honest story</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 AUDIENCE -->
+<section id="audience">
+  <div class="container">
+    <div class="section-tag fade-up">06 — People</div>
+    <h2 class="section-title display fade-up">WHO<br>WE <span class="accent">GROW FOR</span></h2>
+    <p class="body-text fade-up">The farm has a clear audience — people who care where their food comes from and are willing to pay for something genuinely different.</p>
+    <div class="audience-grid">
+      <div class="audience-card fade-up">
+        <div class="audience-number display">01</div>
+        <div class="audience-title display">The Local Chef</div>
+        <div class="audience-sub">Restaurant & private kitchen</div>
+        <div class="audience-text">Looking for traceable, unusual ingredients that their suppliers don't carry. Wants a direct relationship with the grower — and a story to put on the menu.</div>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="audience-number display">02</div>
+        <div class="audience-title display">The Conscious Cook</div>
+        <div class="audience-sub">Home cook / expat / local family</div>
+        <div class="audience-text">Cares what they eat, reads labels, shops intentionally. Wants a box subscription that surprises them every week with something they wouldn't find elsewhere.</div>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="audience-number display">03</div>
+        <div class="audience-title display">The Dragão Guest</div>
+        <div class="audience-sub">Dinner series crossover</div>
+        <div class="audience-text">Already part of the Dragão Invites world. Discovers the farm through the dinners — and becomes a subscriber or buyer because they've tasted the produce in context.</div>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="audience-number display">04</div>
+        <div class="audience-title display">The Follower First</div>
+        <div class="audience-sub">Social media audience</div>
+        <div class="audience-text">Finds the farm through content — drawn in by the honest, warm storytelling before they ever buy anything. Converts to customer when the subscription launches.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 REVENUE -->
+<section id="revenue">
+  <div class="container">
+    <div class="section-tag fade-up">07 — Income</div>
+    <h2 class="section-title display fade-up">REVENUE<br><span class="accent">STREAMS</span></h2>
+    <p class="body-text fade-up">Three clear ways the farm generates income — starting simple, growing with the seasons.</p>
+    <div class="revenue-grid">
+      <div class="rev-card fade-up">
+        <div class="rev-num display">01</div>
+        <div class="rev-title display">Produce Box Subscriptions</div>
+        <div class="rev-text">Weekly or bi-weekly boxes of specialty produce delivered to subscribers. Unusual varieties, seasonal rotation, honest notes from the farm included. The core recurring revenue stream.</div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-num display">02</div>
+        <div class="rev-title display">Chef & Restaurant Supply</div>
+        <div class="rev-text">Direct supply to local chefs and restaurants who want traceable, pesticide-free specialty greens. Higher volume, consistent orders, relationship-led. Natural starting point given Dragão Invites connections.</div>
+      </div>
+      <div class="rev-card fade-up">
+        <div class="rev-num display">03</div>
+        <div class="rev-title display">Farm Shop & Market</div>
+        <div class="rev-text">Longer term: a small on-site or market presence where people can buy direct. Also an opportunity for branded products — dried herbs, preserved items, seasonal specials.</div>
+      </div>
+    </div>
+    <div style="background:var(--moss);padding:40px;margin-top:3px;" class="fade-up">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--straw);letter-spacing:0.04em;margin-bottom:16px;">Farm-to-Table Synergy</div>
+      <p style="font-size:15px;color:rgba(232,221,181,0.7);line-height:1.75;max-width:720px;">The farm and Dragão Invites are not separate businesses — they are the same story told in two ways. The farm grows what ends up on the dinner table. The dinner guests become subscribers. The produce becomes the content. Every element feeds the next.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 08 LAUNCH -->
+<section id="launch">
+  <div class="container">
+    <div class="section-tag fade-up">08 — Roadmap</div>
+    <h2 class="section-title display fade-up">LAUNCH<br><span class="accent">PLAN</span></h2>
+    <div class="pullquote fade-up">"Start with the soil. The story follows."</div>
+    <div class="launch-phases">
+      <div class="phase fade-up">
+        <div class="phase-label">
+          <div class="phase-num display">0</div>
+          <div>
+            <div class="phase-name display">Ground Work</div>
+            <div class="phase-period">Now — Month 2</div>
+          </div>
+        </div>
+        <div class="phase-content">
+          <ul>
+            <li>Jay on-site: confirm start date, housing arranged off-site, responsibilities agreed</li>
+            <li>First beds prepared — focus on fastest-yield crops: microgreens and specialty lettuces</li>
+            <li>Greenhouse setup begins — assess condition, plan what goes in first</li>
+            <li>Start documenting everything: before shots, soil prep, first seeds, daily rhythm</li>
+            <li>Instagram cleaned up: bio updated, highlights refreshed, new direction clear</li>
+            <li>Begin posting farm process content — abstract, real, no pressure to be polished</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase fade-up">
+        <div class="phase-label">
+          <div class="phase-num display">1</div>
+          <div>
+            <div class="phase-name display">First Harvest</div>
+            <div class="phase-period">Month 2–4</div>
+          </div>
+        </div>
+        <div class="phase-content">
+          <ul>
+            <li>First microgreen harvest — document in full, share the reality of it</li>
+            <li>Approach 2–3 local chefs directly: sample box, personal conversation, no hard sell</li>
+            <li>Supply first Dragão Invites dinner with farm produce — close the loop visually</li>
+            <li>Soft-launch subscription interest list: collect names before the box is ready</li>
+            <li>Identify which crops are thriving and which need adjustment — adapt accordingly</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase fade-up">
+        <div class="phase-label">
+          <div class="phase-num display">2</div>
+          <div>
+            <div class="phase-name display">Subscription</div>
+            <div class="phase-period">Month 4–7</div>
+          </div>
+        </div>
+        <div class="phase-content">
+          <ul>
+            <li>Launch produce box subscriptions to founding waitlist — small batch, honest framing</li>
+            <li>Establish weekly/bi-weekly delivery rhythm for subscribers</li>
+            <li>Formalise chef supply relationships with at least 2 restaurants</li>
+            <li>Continue content: harvest weeks, produce spotlights, behind-the-scenes farm life</li>
+            <li>Review what's selling, what's growing well, what to plant next season</li>
+          </ul>
+        </div>
+      </div>
+      <div class="phase fade-up">
+        <div class="phase-label">
+          <div class="phase-num display">3</div>
+          <div>
+            <div class="phase-name display">Grow</div>
+            <div class="phase-period">Month 8–12</div>
+          </div>
+        </div>
+        <div class="phase-content">
+          <ul>
+            <li>Expand crop range based on what's proven to work in the Algarve climate</li>
+            <li>Explore market or farm-shop presence as a physical touchpoint</li>
+            <li>Consider selective delivery partnerships with local organic-friendly retailers</li>
+            <li>Annual review: farm P&L, content performance, subscriber growth, chef relationships</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 DIGITAL -->
+<section id="digital">
+  <div class="container">
+    <div class="section-tag fade-up">09 — Digital</div>
+    <h2 class="section-title display fade-up">DIGITAL<br><span class="accent">PRESENCE</span></h2>
+    <p class="body-text fade-up">The farm's digital presence is built on one principle: show the real thing. No filters. No performance. Just honest documentation of something being built from scratch — which is, as it turns out, exactly what people want to follow.</p>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin:56px 0 0;color:var(--ink);">Instagram — Primary Channel</h3>
+    <div class="insta-specs fade-up">
+      <div class="spec-row"><div class="spec-key">Current</div><div class="spec-val">~320 followers — needs bio, highlights and direction update to reflect the new brand</div></div>
+      <div class="spec-row"><div class="spec-key">Handle</div><div class="spec-val">Keep existing — update bio and visual direction immediately</div></div>
+      <div class="spec-row"><div class="spec-key">Bio direction</div><div class="spec-val">Pesticide-free farm · Specialty produce · Algarve 🌱</div></div>
+      <div class="spec-row"><div class="spec-key">Posts / Week</div><div class="spec-val">2–3 posts + stories when something is happening on the farm</div></div>
+      <div class="spec-row"><div class="spec-key">Content</div><div class="spec-val">60% farm process · 25% produce & harvest · 15% people & story</div></div>
+      <div class="spec-row"><div class="spec-key">Reels</div><div class="spec-val">Short, ambient, real — water, soil, seeds, hands. No trending audio.</div></div>
+    </div>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin:60px 0 16px;color:var(--ink);">First 12 Posts — Content Arc</h3>
+    <p class="body-text fade-up" style="margin-bottom:0;">A narrative arc from "this is what we're building" to "this is what we grew."</p>
+    <table class="content-table fade-up">
+      <thead>
+        <tr><th style="width:50px;">#</th><th style="width:180px;">Type</th><th>Concept</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="post-num">01</td><td class="post-type">The Land</td><td>A wide shot of the Quinta land as it is now. No caption. Location tag only. This is the before.</td></tr>
+        <tr><td class="post-num">02</td><td class="post-type">Why</td><td>3–4 lines explaining what's being built here. Honest. No marketing language. Just the intention.</td></tr>
+        <tr><td class="post-num">03</td><td class="post-type">Soil</td><td>Close-up of soil being turned, tested or prepared. Unglamorous. Completely real.</td></tr>
+        <tr><td class="post-num">04</td><td class="post-type">What We Grow</td><td>An introduction to specialty lettuces or microgreens — what they are, why here, why now.</td></tr>
+        <tr><td class="post-num">05</td><td class="post-type">First Seeds</td><td>Seeds going into trays. Simple, quiet, significant. Caption: "Day 1 of something."</td></tr>
+        <tr><td class="post-num">06</td><td class="post-type">The Greenhouse</td><td>Inside the greenhouse — light, haze, potential. Show the space before it fills up.</td></tr>
+        <tr><td class="post-num">07</td><td class="post-type">Animal Life</td><td>An animal on the property. No context needed. Warm, natural, part of the place.</td></tr>
+        <tr><td class="post-num">08</td><td class="post-type">First Signs</td><td>The first seedlings emerging. A close-up. Caption: "It's happening."</td></tr>
+        <tr><td class="post-num">09</td><td class="post-type">Before & After</td><td>Side-by-side or sequential shots of a bed being cleared and planted. The transformation begins.</td></tr>
+        <tr><td class="post-num">10</td><td class="post-type">Harvest Day</td><td>The first real harvest. Show the crate, the hands, the produce. Honest and proud.</td></tr>
+        <tr><td class="post-num">11</td><td class="post-type">To the Table</td><td>The produce on a stone surface or wooden table — simple. Caption links to Dragão Invites dinner.</td></tr>
+        <tr><td class="post-num">12</td><td class="post-type">Join Us</td><td>First call for subscription interest. Soft, warm, no pressure. 'If you'd like a box, let us know.'</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.04em;margin:72px 0 16px;color:var(--ink);">Farm Newsletter</h3>
+    <p class="body-text fade-up">A monthly letter from the farm — sent to subscribers and interested followers. Not a marketing email. A genuine update from the land.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-top:32px;" class="fade-up">
+      <div style="background:var(--moss);padding:36px 32px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--straw);letter-spacing:0.04em;margin-bottom:12px;">What's Inside</div>
+        <div style="font-size:14px;color:rgba(232,221,181,0.65);line-height:1.7;">What was planted this month. What's growing. What failed and why. One produce spotlight. A note from the farm.</div>
+      </div>
+      <div style="background:var(--off);padding:36px 32px;border-top:2px solid var(--straw);">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--moss);letter-spacing:0.04em;margin-bottom:12px;">Subject Line Examples</div>
+        <div style="font-size:13px;color:var(--earth);font-style:italic;line-height:2;">The week the greenhouse finally cooperated.<br>We grew something strange. Here it is.<br>August was hard. Here's what survived.</div>
+      </div>
+      <div style="background:var(--off);padding:36px 32px;border-top:2px solid var(--straw);">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--moss);letter-spacing:0.04em;margin-bottom:12px;">Rules</div>
+        <div style="font-size:14px;color:var(--smoke);line-height:1.7;">Monthly only. Written in first person. Subscribers get first access to new box slots. No clickbait. No performance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 NEXT STEPS -->
+<section id="nextsteps">
+  <div class="container">
+    <div class="section-tag fade-up">10 — Action</div>
+    <h2 class="section-title display fade-up">NEXT<br><span class="accent">STEPS</span></h2>
+    <p class="body-text fade-up">What needs to happen — in order, with intention.</p>
+    <table class="steps-table fade-up">
+      <thead>
+        <tr>
+          <th style="width:40px;">#</th>
+          <th>Action</th>
+          <th style="width:120px;">Priority</th>
+          <th style="width:130px;">When</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="step-n">01</td><td>Meet Jay on Sunday — confirm farm start, housing off-site, responsibilities</td><td><span class="badge badge-crit">Critical</span></td><td class="step-when">This week</td></tr>
+        <tr><td class="step-n">02</td><td>Update Instagram: bio, highlights, remove outdated content</td><td><span class="badge badge-crit">Critical</span></td><td class="step-when">This week</td></tr>
+        <tr><td class="step-n">03</td><td>Start documenting the land now — before shots, soil prep, day one</td><td><span class="badge badge-high">High</span></td><td class="step-when">This week</td></tr>
+        <tr><td class="step-n">04</td><td>Download large-camera images and sort for first posts</td><td><span class="badge badge-high">High</span></td><td class="step-when">Week 1</td></tr>
+        <tr><td class="step-n">05</td><td>First 3 Instagram posts published — land, intention, soil</td><td><span class="badge badge-high">High</span></td><td class="step-when">Week 1–2</td></tr>
+        <tr><td class="step-n">06</td><td>First beds prepared and planted — microgreens first for fastest yield</td><td><span class="badge badge-crit">Critical</span></td><td class="step-when">Month 1</td></tr>
+        <tr><td class="step-n">07</td><td>Confirm June 28 and mid-July as first Dragão Invites dinner dates</td><td><span class="badge badge-high">High</span></td><td class="step-when">Month 1</td></tr>
+        <tr><td class="step-n">08</td><td>Approach Joe and 1–2 other chefs with sample produce and a conversation</td><td><span class="badge badge-high">High</span></td><td class="step-when">Month 2</td></tr>
+        <tr><td class="step-n">09</td><td>Build subscription interest waitlist — soft mention in stories and posts</td><td><span class="badge badge-med">Medium</span></td><td class="step-when">Month 2–3</td></tr>
+        <tr><td class="step-n">10</td><td>Set up farm newsletter — first edition after first real harvest</td><td><span class="badge badge-med">Medium</span></td><td class="step-when">Month 3–4</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bg display">DRAGÃO</div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span style="font-size:11px;color:rgba(232,221,181,0.45);letter-spacing:0.1em;">PREPARED BY</span>
+      <span style="font-size:18px;color:var(--straw);letter-spacing:0.12em;">LOOM AGENCY</span>
+      <span style="font-size:11px;color:rgba(232,221,181,0.45);margin-top:4px;">Algarve, Portugal · 2026</span>
+      <span style="font-size:11px;color:var(--sage);margin-top:8px;letter-spacing:0.08em;">⌘ CONFIDENTIAL STRATEGY DOCUMENT</span>
+    </div>
+    <div class="footer-meta">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:18px;color:rgba(232,221,181,0.5);margin-bottom:12px;">"Start with the soil.<br>The story follows."</div>
+      <strong>Quinta Feliz Dragão</strong><br>
+      Algarve, Portugal<br>
+      Pesticide-free · Grown here
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.mood-word').forEach(w => {
+    w.addEventListener('click', () => w.classList.toggle('dark'));
+  });
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(l => l.style.color = '');
+        const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (active) active.style.color = 'var(--moss)';
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
